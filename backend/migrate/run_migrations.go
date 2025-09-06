@@ -100,7 +100,11 @@ func loadPaths() (*pathConfig, error) {
 	}
 
 	currentDir := filepath.Dir(filename)
-	migrationsPath := "file://" + filepath.Join(currentDir, "migrations")
+
+	// Normaliza para barras "/"
+	migrationsDir := filepath.Join(currentDir, "migrations")
+	migrationsPath := "file://" + filepath.ToSlash(migrationsDir)
+
 	projectRootPath := filepath.Join(currentDir, "..")
 	envPath := filepath.Join(projectRootPath, ".env")
 
